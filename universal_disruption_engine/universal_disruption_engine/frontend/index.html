@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmos Forecast Console</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101820'/%3E%3Cpath d='M14 42h36M18 34h28M23 26h18M28 18h8' stroke='%230f8b8d' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ambient-layer"></div>
+
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Universal Disruption Engine</p>
+                <h1>Atmos Forecast Console</h1>
+                <p class="hero-text">Operational air-pollutant forecasting with live location lookup, scenario simulation, and risk intelligence.</p>
+            </div>
+            <div class="hero-actions">
+                <div class="api-status" id="apiStatus">
+                    <span class="status-dot"></span>
+                    <span>Checking API</span>
+                </div>
+                <button class="ghost-action" id="copySummaryBtn" type="button" disabled>Copy summary</button>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <aside class="control-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Command Center</p>
+                        <h2>Forecast Input</h2>
+                    </div>
+                    <div class="segmented-control" role="tablist" aria-label="Forecast mode">
+                        <button class="segment active" id="liveModeBtn" type="button">Live</button>
+                        <button class="segment" id="manualModeBtn" type="button">Manual</button>
+                    </div>
+                </div>
+
+                <form id="liveForm" class="form-stack">
+                    <label class="field">
+                        <span>Place</span>
+                        <input id="place" type="text" value="Coimbatore Gandhipuram" minlength="2" required>
+                    </label>
+                    <div class="quick-row" id="placeChips"></div>
+                    <section class="map-panel">
+                        <div class="map-toolbar">
+                            <span>Map selection</span>
+                            <strong id="mapStatus">Ready</strong>
+                        </div>
+                        <div id="forecastMap"></div>
+                        <p id="mapPoint" class="map-point">13.0827, 80.2707</p>
+                    </section>
+                    <label class="field">
+                        <span>OpenWeather API key</span>
+                        <input id="apiKey" type="password" placeholder="Optional when environment key is set">
+                    </label>
+                    <button class="primary-action" type="submit">Run live forecast</button>
+                </form>
+
+                <form id="manualForm" class="form-stack hidden">
+                    <div class="scenario-row" id="scenarioChips"></div>
+
+                    <div class="field-grid">
+                        <label class="field">
+                            <span>Location</span>
+                            <input id="locationName" type="text" value="Manual Monitoring Site">
+                        </label>
+                        <label class="field">
+                            <span>Latitude</span>
+                            <input id="latitude" type="number" step="0.0001" value="11.0183">
+                        </label>
+                        <label class="field">
+                            <span>Longitude</span>
+                            <input id="longitude" type="number" step="0.0001" value="76.9725">
+                        </label>
+                    </div>
+
+                    <details class="input-section" open>
+                        <summary>Pollutants</summary>
+                        <div class="field-grid compact" id="pollutantInputs"></div>
+                    </details>
+
+                    <details class="input-section" open>
+                        <summary>Weather</summary>
+                        <div class="field-grid compact" id="weatherInputs"></div>
+                    </details>
+
+                    <details class="input-section" open>
+                        <summary>Emissions</summary>
+                        <div class="range-stack" id="emissionInputs"></div>
+                    </details>
+
+                    <button class="primary-action" type="submit">Generate model forecast</button>
+                </form>
+            </aside>
+
+            <section class="results-panel">
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-visual">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <p class="eyebrow">Ready</p>
+                    <h2>Run a forecast and inspect the next 24 hours.</h2>
+                    <p>Use live lookup for real places, or manual mode to stress-test traffic, industrial pressure, weather trapping, and pollutant levels.</p>
+                </div>
+
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="loader"></div>
+                    <p>Building forecast intelligence...</p>
+                </div>
+
+                <div id="errorState" class="error-state hidden"></div>
+
+                <div id="resultState" class="hidden">
+                    <section class="summary-band">
+                        <div>
+                            <p class="eyebrow">Forecast Target</p>
+                            <h2 id="resultLocation">-</h2>
+                            <p id="resultNote" class="result-note"></p>
+                        </div>
+                        <div class="risk-orb" id="siteRiskOrb">
+                            <span id="siteRisk">-</span>
+                            <small>site risk</small>
+                        </div>
+                    </section>
+
+                    <section class="insight-strip">
+                        <article class="insight-card">
+                            <span>Source</span>
+                            <strong id="resultSource">-</strong>
+                        </article>
+                        <article class="insight-card">
+                            <span>Coordinates</span>
+                            <strong id="resultCoordinates">-</strong>
+                        </article>
+                        <article class="insight-card">
+                            <span>Peak pollutant</span>
+                            <strong id="peakPollutant">-</strong>
+                        </article>
+                        <article class="insight-card">
+                            <span>Alerts</span>
+                            <strong id="alertCount">0</strong>
+                        </article>
+                    </section>
+
+                    <section class="chart-section">
+                        <div class="section-title-row">
+                            <div>
+                                <p class="eyebrow">Trend Intelligence</p>
+                                <h2>24 hour forecast</h2>
+                            </div>
+                            <div class="chart-tools">
+                                <span id="chartCaption">-</span>
+                                <button class="ghost-action compact" id="exportJsonBtn" type="button">Export JSON</button>
+                            </div>
+                        </div>
+                        <div class="filter-row" id="pollutantFilters"></div>
+                        <div class="chart-wrap">
+                            <canvas id="forecastChart" width="1200" height="470"></canvas>
+                            <div class="chart-tooltip hidden" id="chartTooltip"></div>
+                        </div>
+                    </section>
+
+                    <section class="alerts-section" id="alertsSection"></section>
+
+                    <section class="prediction-section">
+                        <div class="section-title-row">
+                            <div>
+                                <p class="eyebrow">Hourly Prediction</p>
+                                <h2>Component forecast</h2>
+                            </div>
+                        </div>
+                        <div class="prediction-table-wrap">
+                            <table class="prediction-table" id="predictionTable"></table>
+                        </div>
+                    </section>
+
+                    <section class="pollutant-grid" id="pollutantGrid"></section>
+
+                    <section class="basis-section">
+                        <div>
+                            <p class="eyebrow">Model Basis</p>
+                            <h2>Weather and emission signals</h2>
+                            <p>The forecast blends pollutant levels with meteorological ventilation, atmospheric trapping, and source pressure.</p>
+                        </div>
+                        <pre id="basisJson"></pre>
+                    </section>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

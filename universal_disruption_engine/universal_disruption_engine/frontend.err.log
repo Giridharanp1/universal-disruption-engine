@@ -1,0 +1,59 @@
+127.0.0.1 - - [09/May/2026 09:09:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:13:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:13:11] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:13:11] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:13:11] code 404, message File not found
+127.0.0.1 - - [09/May/2026 09:13:12] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 09:16:02] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:16:02] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:16:02] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:16:03] code 404, message File not found
+127.0.0.1 - - [09/May/2026 09:16:03] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 09:16:19] code 404, message File not found
+127.0.0.1 - - [09/May/2026 09:16:19] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 09:18:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:19:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:39:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:39:27] code 404, message File not found
+127.0.0.1 - - [09/May/2026 09:39:27] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 09:46:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:47:01] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 09:52:37] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 09:52:46] code 404, message File not found
+127.0.0.1 - - [09/May/2026 09:52:46] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 10:05:48] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:06:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:06:14] code 404, message File not found
+127.0.0.1 - - [09/May/2026 10:06:14] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 10:06:19] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 10:07:41] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:07:56] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 10:08:05] code 404, message File not found
+127.0.0.1 - - [09/May/2026 10:08:05] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 10:14:53] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 10:14:55] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 10:30:15] code 404, message File not found
+127.0.0.1 - - [09/May/2026 10:30:15] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 10:35:55] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 10:35:59] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 10:37:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:38:16] code 404, message File not found
+127.0.0.1 - - [09/May/2026 10:38:16] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 10:38:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 10:40:10] code 404, message File not found
+127.0.0.1 - - [09/May/2026 10:40:10] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 10:41:45] code 404, message File not found
+127.0.0.1 - - [09/May/2026 10:41:45] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 11:10:02] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [09/May/2026 11:10:02] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 11:10:02] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/May/2026 11:10:49] code 404, message File not found
+127.0.0.1 - - [09/May/2026 11:10:49] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 11:13:30] code 404, message File not found
+127.0.0.1 - - [09/May/2026 11:13:30] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 11:15:33] code 404, message File not found
+127.0.0.1 - - [09/May/2026 11:15:33] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 11:17:05] code 404, message File not found
+127.0.0.1 - - [09/May/2026 11:17:05] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [09/May/2026 11:18:46] code 404, message File not found
+127.0.0.1 - - [09/May/2026 11:18:46] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
